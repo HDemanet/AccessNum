@@ -1,10 +1,9 @@
 import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
-  static targets = ["iframe", "title", "description", "overlayContainer", "cursor", "recommendations"];
+  static targets = ["iframe", "title", "description", "overlayContainer", "cursor", "recommendations", "palette", "perceived"];
 
   static values = {
-    currentDaltonismIndex: { type: Number, default: 0 },
     isReading: { type: Boolean, default: false }
   }
 
@@ -48,15 +47,11 @@ export default class extends Controller {
 
   setupKeyboardNavigation() {
     document.addEventListener('keydown', (e) => {
-      if (this.activeFilter === 'moteur') {
-        setTimeout(() => this.handleKeyPress(e), 500);
-      }
-
       if (e.key === 'Escape' && this.activeFilter) {
         e.preventDefault();
         this.resetFilter();
-        document.querySelectorAll('[aria-selected="true"]').forEach(btn => {
-          btn.setAttribute('aria-selected', 'false');
+        document.querySelectorAll('[aria-pressed="true"]').forEach(btn => {
+          btn.setAttribute('aria-pressed', 'false');
         });
       }
     });
@@ -114,16 +109,16 @@ export default class extends Controller {
     const button = event.currentTarget;
     const type = button.dataset.type;
 
-    document.querySelectorAll('[aria-selected="true"]').forEach(btn => {
-      btn.setAttribute('aria-selected', 'false');
+    document.querySelectorAll('[aria-pressed="true"]').forEach(btn => {
+      btn.setAttribute('aria-pressed', 'false');
     });
 
     if (this.activeFilter === type) {
       this.resetFilter();
-      button.setAttribute('aria-selected', 'false');
+      button.setAttribute('aria-pressed', 'false');
     } else {
       this.applyFilter(type);
-      button.setAttribute('aria-selected', 'true');
+      button.setAttribute('aria-pressed', 'true');
     }
   }
 
@@ -135,8 +130,10 @@ export default class extends Controller {
     const container = this.overlayContainerTarget;
 
     switch (type) {
-      case "daltonisme":
-        this.simulateDaltonisme(iframe);
+      case "protanopie":
+      case "deuteranopie":
+      case "tritanopie":
+        this.simulateDaltonisme(type);
         break;
       case "dmla":
         this.simulateDMLA(container);
@@ -159,59 +156,36 @@ export default class extends Controller {
     }
   }
 
-  simulateDaltonisme(iframe) {
-    const types = [
-      {
-        name: 'protanopia',
-        label: 'protanopie (difficulté avec le rouge)'
-      },
-      {
-        name: 'deuteranopia',
-        label: 'deutéranopie (difficulté avec le vert)'
-      },
-      {
-        name: 'tritanopia',
-        label: 'tritanopie (difficulté avec le bleu)'
-      }
-    ];
+  simulateDaltonisme(type) {
+    const types = {
+      protanopie: { filter: 'protanopia', title: 'Le rouge est mal perçu', description: "Le rouge paraît sombre et se confond avec le vert ou le brun. Exemple : un message d'erreur signalé seulement en rouge peut passer inaperçu. Nom médical : protanopie." },
+      deuteranopie: { filter: 'deuteranopia', title: 'Le vert est mal perçu', description: "Le rouge et le vert se ressemblent. Exemple : impossible de distinguer un voyant « disponible » d'un voyant « occupé » s'ils ne diffèrent que par la couleur. Nom médical : deutéranopie." },
+      tritanopie: { filter: 'tritanopia', title: 'Le bleu est mal perçu', description: "Le bleu se confond avec le vert, et le jaune avec le rose. Cette forme est rare. Nom médical : tritanopie." }
+    };
+    const current = types[type];
+    const filter = `url('#${current.filter}')`;
 
-    this.currentDaltonismIndexValue = (this.currentDaltonismIndexValue + 1) % types.length;
-    const currentType = types[this.currentDaltonismIndexValue];
+    // Un filtre posé sur un site externe n'a pas d'effet : on filtre donc ce qui se trouve derrière un calque.
+    const overlay = document.createElement('div');
+    overlay.className = 'simulation-overlay daltonism-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.style.cssText = 'position:absolute;inset:0;pointer-events:none;';
+    overlay.style.backdropFilter = filter;
+    this.overlayContainerTarget.appendChild(overlay);
 
-    iframe.style.filter = `url('#${currentType.name}')`;
+    this.perceivedTarget.style.filter = filter;
+    this.paletteTarget.classList.remove('d-none');
 
-    if (this.isTouchDevice) {
-      const existingOverlay = document.querySelector('.daltonism-overlay');
-      if (existingOverlay) existingOverlay.remove();
-
-      let mobileFilter = '';
-      switch(currentType.name) {
-        case 'protanopia':
-          mobileFilter = 'saturate(0.6) hue-rotate(-20deg) brightness(0.9)';
-          break;
-        case 'deuteranopia':
-          mobileFilter = 'saturate(0.8) hue-rotate(20deg) brightness(0.95)';
-          break;
-        case 'tritanopia':
-          mobileFilter = 'saturate(0.7) hue-rotate(200deg) brightness(0.85)';
-          break;
-      }
-
-      iframe.style.filter = mobileFilter;
-
-    } else {
-      iframe.style.filter = `url('#${currentType.name}')`;
-    }
+    // Seuls les navigateurs basés sur Chromium appliquent ce filtre au site affiché
+    const note = navigator.userAgentData ? '' : " Dans ce navigateur, le site affiché garde ses couleurs : comparez les bandes ci-dessous, ou utilisez Chrome ou Edge sur ordinateur.";
 
     this.updateInfo(
-      `Daltonisme - ${currentType.name}`,
-      `Type de daltonisme : ${currentType.label}.`,
+      current.title,
+      current.description + note,
       [
-        "Utiliser des contrastes élevés (WCAG 2.2 - 1.4.3, 1.4.11)",
         "Ne pas utiliser la couleur seule pour transmettre l'information (WCAG 2.2 - 1.4.1)",
-        "Fournir des alternatives textuelles pour les informations basées sur la couleur (EAA)",
-        "S'assurer que les éléments d'interface ont un ratio de contraste d'au moins 3:1 (WCAG 2.2 - 1.4.11)",
-        `💡 Cette simulation montre le ${currentType.name}, cliquez à nouveau pour voir les autres types de daltonisme.`
+        "Assurer un contraste d'au moins 4,5:1 pour le texte courant (WCAG 2.2 - 1.4.3)",
+        "Assurer un contraste d'au moins 3:1 pour les composants d'interface et les graphiques (WCAG 2.2 - 1.4.11)"
       ]
     );
   }
@@ -304,7 +278,7 @@ export default class extends Controller {
       "Les personnes aveugles ou très malvoyantes utilisent des lecteurs d'écran pour naviguer sur leurs smartphones, tablettes ou ordinateurs.",
       [
         "Fournir des alternatives textuelles pour les images (WCAG 2.2 - 1.1.1)",
-        "Structurer le contenu avec des balises sémantiques (WCAG 2.2 - 1.3.1, 4.1.1)",
+        "Structurer le contenu avec des balises sémantiques (WCAG 2.2 - 1.3.1, 4.1.2)",
         "Assurer une navigation complète au clavier (WCAG 2.2 - 2.1.1, 2.1.2, 2.1.4)",
         "Utiliser des étiquettes consistantes (WCAG 2.2 - 2.4.6, 2.5.3)",
         "S'assurer que les noms accessibles correspondent aux étiquettes visibles (WCAG 2.2 - 2.5.3)",
@@ -464,6 +438,7 @@ export default class extends Controller {
     document.querySelectorAll('.touch-area').forEach(area => area.remove());
 
     iframe.style = "";
+    this.paletteTarget.classList.add('d-none');
     iframe.style.position = "relative";
 
     document.querySelectorAll('#cecite-overlay, #hearing-overlay, .simulation-overlay').forEach(overlay => {
@@ -787,20 +762,6 @@ export default class extends Controller {
     } else {
       recommendationsList.innerHTML = '';
       recommendationsTarget.classList.add('d-none');
-    }
-  }
-
-  handleKeyPress(e) {
-    if (this.activeFilter === 'moteur') {
-      e.preventDefault();
-      setTimeout(() => {
-        const newEvent = new KeyboardEvent('keydown', {
-          key: e.key,
-          code: e.code,
-          bubbles: true
-        });
-        e.target.dispatchEvent(newEvent);
-      }, 500);
     }
   }
 }

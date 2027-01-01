@@ -70,7 +70,7 @@ $tablet-breakpoint: 992px;
       margin-right: 5px;
     }
 
-    &[aria-selected="true"] {
+    &[aria-pressed="true"] {
       background-color: $light-blue;
       color: $blue;
       outline: 2px solid $orange;

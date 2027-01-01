@@ -19,16 +19,17 @@
     </div>
 
     <!-- SVG Filters pour le daltonisme -->
-    <svg style="display: none;">
+    <!-- Ne pas masquer avec display:none : certains navigateurs ignorent alors les filtres -->
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false">
       <defs>
-        <filter id="protanopia">
-          <feColorMatrix type="matrix" values="0.567,0.433,0,0,0 0.558,0.442,0,0,0 0,0.242,0.758,0,0 0,0,0,1,0"/>
+        <filter id="protanopia" color-interpolation-filters="linearRGB">
+          <feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/>
         </filter>
-        <filter id="deuteranopia">
-          <feColorMatrix type="matrix" values="0.625,0.375,0,0,0 0.7,0.3,0,0,0 0,0.3,0.7,0,0 0,0,0,1,0"/>
+        <filter id="deuteranopia" color-interpolation-filters="linearRGB">
+          <feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/>
         </filter>
-        <filter id="tritanopia">
-          <feColorMatrix type="matrix" values="0.95,0.05,0,0,0 0,0.433,0.567,0,0 0,0.475,0.525,0,0 0,0,0,1,0"/>
+        <filter id="tritanopia" color-interpolation-filters="linearRGB">
+          <feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/>
         </filter>
       </defs>
     </svg>
@@ -36,25 +37,31 @@
     <div class="my-4">
       <nav aria-label="Simulations d'accessibilité" class="simulation-nav">
         <div class="btn-group d-flex flex-wrap justify-content-center" role="group" aria-label="Boutons de simulation">
-          <button data-action="click->simulate#toggle" data-type="daltonisme" class="btn btn-outline m-2" id="btn-daltonisme" aria-selected="false" aria-controls="simulation-content" aria-label="Simuler le daltonisme" tabindex="0" style="border-radius: 5px;">
-            <i class="fas fa-palette" aria-hidden="true"></i> Daltonisme
+          <button type="button" data-action="click->simulate#toggle" data-type="protanopie" class="btn btn-outline m-2" id="btn-protanopie" aria-pressed="false" aria-controls="simulation-content" style="border-radius: 5px;">
+            <i class="fas fa-palette" aria-hidden="true"></i> Rouge mal perçu
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="dmla" class="btn btn-outline m-2" id="btn-dmla" aria-selected="false" aria-controls="simulation-content" aria-label="Simuler la DMLA" tabindex="0">
+          <button type="button" data-action="click->simulate#toggle" data-type="deuteranopie" class="btn btn-outline m-2" id="btn-deuteranopie" aria-pressed="false" aria-controls="simulation-content" style="border-radius: 5px;">
+            <i class="fas fa-palette" aria-hidden="true"></i> Vert mal perçu
+          </button>
+          <button type="button" data-action="click->simulate#toggle" data-type="tritanopie" class="btn btn-outline m-2" id="btn-tritanopie" aria-pressed="false" aria-controls="simulation-content" style="border-radius: 5px;">
+            <i class="fas fa-palette" aria-hidden="true"></i> Bleu mal perçu
+          </button>
+          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="dmla" class="btn btn-outline m-2" id="btn-dmla" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler la DMLA" tabindex="0">
             <i class="fas fa-low-vision" aria-hidden="true"></i> DMLA
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="cataracte" class="btn btn-outline m-2" id="btn-cataracte" aria-selected="false" aria-controls="simulation-content" aria-label="Simuler la cataracte" tabindex="0">
+          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="cataracte" class="btn btn-outline m-2" id="btn-cataracte" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler la cataracte" tabindex="0">
             <i class="fas fa-glasses" aria-hidden="true"></i> Cataracte
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="cecite" class="btn btn-outline m-2" id="btn-cecite" aria-selected="false" aria-controls="simulation-content" aria-label="Simuler la cécité" tabindex="0">
+          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="cecite" class="btn btn-outline m-2" id="btn-cecite" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler la cécité" tabindex="0">
             <i class="fas fa-eye-slash" aria-hidden="true"></i> Cécité
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="surdite" class="btn btn-outline m-2" id="btn-surdite" aria-selected="false" aria-controls="simulation-content" aria-label="Simuler la surdité" tabindex="0">
+          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="surdite" class="btn btn-outline m-2" id="btn-surdite" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler la surdité" tabindex="0">
             <i class="fas fa-ear-deaf" aria-hidden="true"></i> Surdité
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="moteur" class="btn btn-outline m-2" id="btn-moteur" aria-selected="false" aria-controls="simulation-content" aria-label="Simuler un handicap moteur" tabindex="0">
+          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="moteur" class="btn btn-outline m-2" id="btn-moteur" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler un handicap moteur" tabindex="0">
             <i class="fas fa-wheelchair" aria-hidden="true"></i> Handicap moteur
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="cognitif" class="btn btn-outline m-2" id="btn-cognitif" aria-selected="false" aria-controls="simulation-content" aria-label="Simuler un handicap cognitif" tabindex="0">
+          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="cognitif" class="btn btn-outline m-2" id="btn-cognitif" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler un handicap cognitif" tabindex="0">
             <i class="fas fa-brain" aria-hidden="true"></i> Handicap cognitif
           </button>
         </div>
@@ -84,6 +91,13 @@
           <p data-simulate-target="description" class="mb-3">
             Cliquez sur un bouton pour voir les effets.
           </p>
+          <div data-simulate-target="palette" class="d-none mb-3">
+            <div class="d-flex gap-1 text-center small" aria-hidden="true"><span style="flex:1">Rouge</span><span style="flex:1">Orange</span><span style="flex:1">Vert</span><span style="flex:1">Bleu</span><span style="flex:1">Rose</span></div>
+            <p class="small mb-1 mt-1">Couleurs d'origine</p>
+            <div class="d-flex gap-1" role="img" aria-label="Rouge, orange, vert, bleu et rose tels qu'ils sont"><span style="flex:1;height:2rem;background:#d62828"></span><span style="flex:1;height:2rem;background:#f77f00"></span><span style="flex:1;height:2rem;background:#2a9d3f"></span><span style="flex:1;height:2rem;background:#1d4ed8"></span><span style="flex:1;height:2rem;background:#e75480"></span></div>
+            <p class="small mb-1 mt-2">Les mêmes, telles que perçues</p>
+            <div data-simulate-target="perceived" class="d-flex gap-1" role="img" aria-label="Les mêmes couleurs avec le filtre de daltonisme"><span style="flex:1;height:2rem;background:#d62828"></span><span style="flex:1;height:2rem;background:#f77f00"></span><span style="flex:1;height:2rem;background:#2a9d3f"></span><span style="flex:1;height:2rem;background:#1d4ed8"></span><span style="flex:1;height:2rem;background:#e75480"></span></div>
+          </div>
           <div data-simulate-target="recommendations" class="recommendations mt-3 d-none" aria-live="polite">
             <h3 class="h5">Recommandations d'accessibilité</h3>
             <ul class="list-unstyled">
@@ -120,7 +134,7 @@
 
   <!-- Guide d'utilisation en bas de page -->
   <details class="usage-guide mt-5 mb-4">
-    <summary class="guide-title" role="button" aria-expanded="false">
+    <summary class="guide-title">
       <span class="summary-text">Comment utiliser ce simulateur ?</span>
       <i class="fas fa-chevron-down toggle-icon" aria-hidden="true"></i>
     </summary>
@@ -199,22 +213,6 @@
     </div>
   </details>
 </div>
-
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("details.usage-guide").forEach(function (details) {
-      const summary = details.querySelector("summary");
-
-      summary.setAttribute("role", "button");
-      summary.setAttribute("aria-expanded", details.open ? "true" : "false");
-
-      summary.addEventListener("click", function () {
-        const isOpen = details.hasAttribute("open");
-        summary.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      });
-    });
-  });
-</script>
 
 <style>
   .usage-guide {

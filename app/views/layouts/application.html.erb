@@ -13,10 +13,10 @@
 
     <%= tag :link, rel: "manifest", href: asset_path("site.webmanifest") %>
 
-    <meta name="description" content="<%= content_for?(:description) ? yield(:description) : 'AccessNum - Plateforme pour se mettre dans la peau de différents utilisateurs et comprendre ainsi l\'importance de l\'accessibilité numérique.' %>">
+    <meta name="description" content="<%= content_for?(:meta_description) ? yield(:meta_description) : 'AccessNum - Plateforme pour se mettre dans la peau de différents utilisateurs et comprendre ainsi l\'importance de l\'accessibilité numérique.' %>">
 
     <meta property="og:title" content="<%= content_for?(:title) ? yield(:title) : 'AccessNum - À vous de voir' %>">
-    <meta property="og:description" content="<%= content_for?(:description) ? yield(:description) : 'AccessNum - Plateforme pour se mettre dans la peau de différents utilisateurs et comprendre ainsi l\'importance de l\'accessibilité numérique.' %>">
+    <meta property="og:description" content="<%= content_for?(:meta_description) ? yield(:meta_description) : 'AccessNum - Plateforme pour se mettre dans la peau de différents utilisateurs et comprendre ainsi l\'importance de l\'accessibilité numérique.' %>">
     <meta property="og:type" content="website">
     <meta property="og:url" content="<%= request.original_url %>">
     <meta property="og:image" content="<%= asset_url('og-image.png') %>">
@@ -25,7 +25,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<%= content_for?(:title) ? yield(:title) : 'AccessNum - À vous de voir' %>">
-    <meta name="twitter:description" content="<%= content_for?(:description) ? yield(:description) : 'AccessNum - Plateforme pour se mettre dans la peau de différents utilisateurs et comprendre ainsi l\'importance de l\'accessibilité numérique.' %>">
+    <meta name="twitter:description" content="<%= content_for?(:meta_description) ? yield(:meta_description) : 'AccessNum - Plateforme pour se mettre dans la peau de différents utilisateurs et comprendre ainsi l\'importance de l\'accessibilité numérique.' %>">
     <meta name="twitter:image" content="<%= asset_url('og-image.png') %>">
 
     <%= csrf_meta_tags %>
