@@ -20,18 +20,7 @@ export default class extends Controller {
     this.originalUrl = null;
     this.isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
-    if (this.isTouchDevice) {
-      this.setupMobileInterface();
-    }
-
     window.addEventListener('resize', this.handleResize.bind(this));
-  }
-
-  setupMobileInterface() {
-    const buttons = document.querySelectorAll('.btn');
-    buttons.forEach(button => {
-      button.setAttribute('aria-label', button.getAttribute('aria-label') + ' (touchez pour activer)');
-    });
   }
 
   handleResize() {
@@ -238,7 +227,6 @@ export default class extends Controller {
     overlay.style.backgroundColor = "black";
     overlay.style.opacity = "0.95";
     overlay.style.zIndex = "9999";
-    overlay.setAttribute('aria-hidden', 'true');
 
     iframe.style.position = "relative";
     iframe.parentElement.appendChild(overlay);
@@ -246,7 +234,6 @@ export default class extends Controller {
     let screenReaderButton = document.createElement('button');
     screenReaderButton.id = 'play-screen-reader';
     screenReaderButton.className = 'btn btn-warning';
-    screenReaderButton.setAttribute('aria-label', 'Démarrer la simulation du lecteur d\'écran');
     screenReaderButton.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i> <span>Démarrer le lecteur d\'écran</span>';
     screenReaderButton.style.position = 'absolute';
     screenReaderButton.style.top = '50%';
@@ -309,13 +296,11 @@ export default class extends Controller {
     overlay.style.justifyContent = "center";
     overlay.style.alignItems = "center";
     overlay.style.zIndex = "9999";
-    overlay.setAttribute('aria-hidden', 'true');
 
     // Création du bouton principal
     let tinnitusButton = document.createElement('button');
     tinnitusButton.id = 'toggle-tinnitus';
     tinnitusButton.className = 'btn btn-warning';
-    tinnitusButton.setAttribute('aria-label', 'Démarrer la simulation d\'acouphène');
     tinnitusButton.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i> <span>Démarrer l\'acouphène</span>';
     tinnitusButton.style.padding = "8px 16px";
     tinnitusButton.style.margin = "5px";

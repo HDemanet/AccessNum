@@ -325,6 +325,8 @@ button#toggle-tinnitus {
 .btn-info {
   background-color: $blue;
   border-color: $blue;
+  color: white !important; // sans cela, texte noir sur fond bleu nuit
+  --bs-btn-active-bg: #{$blue};
 
   &:hover, &:focus {
     background-color: darken($blue, 10%);
