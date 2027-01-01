@@ -4,7 +4,13 @@
 <div data-controller="simulate" class="container mt-4">
   <h1 class="text-center" id="simulate-title">Simulateur de particularités</h1>
 
-  <% if params[:url].present? %>
+  <% if params[:url].present? && @url.nil? %>
+    <p class="text-danger text-center" role="alert">
+      Veuillez saisir une adresse complète commençant par http:// ou https://.
+    </p>
+  <% end %>
+
+  <% if @url %>
     <div aria-live="polite" class="description-container">
       <p class="text-center">
         Comme une démonstration vaut souvent mieux que mille mots, AccessNum permet de simuler différents types de handicap afin de comprendre comment un site est perçu par différents utilisateurs, et ainsi pourquoi il est essentiel de respecter les normes d'accessibilité.
@@ -60,7 +66,7 @@
         <div data-simulate-target="overlayContainer" class="overlay-container">
           <iframe data-simulate-target="iframe" id="preview"
                   class="w-100 border rounded shadow"
-                  src="<%= params[:url] %>"
+                  src="<%= @url %>"
                   title="Aperçu du site testé"
                   sandbox="allow-same-origin allow-scripts"
                   onerror="this.classList.add('d-none'); document.getElementById('iframe-error').classList.remove('d-none');">
