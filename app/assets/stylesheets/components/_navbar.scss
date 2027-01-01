@@ -1,57 +1,23 @@
-.navbar {
-  background-color: white;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  width: 100%;
+  padding-top: 1.5rem;
 
-  .navbar-brand {
+  .brand {
     display: flex;
     align-items: center;
-
-    &:hover, &:focus {
-      outline: 3px solid $orange;
-      border-radius: 5px;
-      outline-offset: 2px;
-    }
-
-    .logo {
-      height: 80px;
-      width: auto;
-    }
-
-    .site-name {
-      font-size: 2rem;
-      font-weight: bold;
-      color: $blue;
-    }
+    gap: 0.6rem;
+    color: $blue;
+    font-weight: 700;
+    text-decoration: none;
+    img { height: 48px; width: auto; }
   }
 
-  .navbar-nav {
-    gap: 25px;
-  }
-
-  .nav-link {
-    color: $blue !important;
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 12px 18px;
-    transition: all 0.3s ease-in-out;
-
-    &:hover, &:focus {
-      color: white !important;
-      background-color: #031640;
-      outline: 3px solid $orange;
-      outline-offset: 2px;
-      border-radius: 5px;
-    }
-  }
-
-  .navbar-toggler {
-    border-color: $blue;
-    padding: 8px;
-  }
-
-  .navbar-toggler-icon {
-    filter: invert(20%);
-    width: 24px;
-    height: 24px;
-  }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+  li a { display: inline-block; padding: 0.6rem 0; }
+  a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
 }

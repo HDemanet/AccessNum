@@ -1,8 +1,8 @@
 <% content_for :title, "Simulateur - Expérimentez les défis numériques en vous mettant dans la peau de différents utilisateurs" %>
 <% content_for :meta_description, "Testez l'accessibilité d'un site web en simulant différentes situations de handicap : daltonisme, DMLA, surdité, troubles cognitifs et plus encore. Conforme aux WCAG 2.2 et à l'European Accessibility Act." %>
 
-<div data-controller="simulate" class="container mt-4">
-  <h1 class="text-center" id="simulate-title">Simulateur de particularités</h1>
+<div data-controller="simulate">
+  <h1 id="simulate-title">Simulateur de particularités</h1>
 
   <% if params[:url].present? && @url.nil? %>
     <p class="text-danger text-center" role="alert">
@@ -11,12 +11,7 @@
   <% end %>
 
   <% if @url %>
-    <div aria-live="polite" class="description-container">
-      <p class="text-center">
-        Comme une démonstration vaut souvent mieux que mille mots, AccessNum permet de simuler différents types de handicap afin de comprendre comment un site est perçu par différents utilisateurs, et ainsi pourquoi il est essentiel de respecter les normes d'accessibilité.
-      </p>
-      <p class="text-center"><strong>À vous de jouer ! Sélectionnez une particularité.</strong></p>
-    </div>
+    <p class="mb-4">Choisissez une simulation et observez ce qui change sur le site affiché.</p>
 
     <!-- SVG Filters pour le daltonisme -->
     <!-- Ne pas masquer avec display:none : certains navigateurs ignorent alors les filtres -->
@@ -36,40 +31,58 @@
 
     <div class="my-4">
       <nav aria-label="Simulations d'accessibilité" class="simulation-nav">
-        <div class="btn-group d-flex flex-wrap justify-content-center" role="group" aria-label="Boutons de simulation">
-          <button type="button" data-action="click->simulate#toggle" data-type="protanopie" class="btn btn-outline m-2" id="btn-protanopie" aria-pressed="false" aria-controls="simulation-content" style="border-radius: 5px;">
+        <div class="sim-group sim-voir" role="group" aria-labelledby="group-voir">
+          <h2 id="group-voir" class="leaf">Voir</h2>
+          <div class="sim-buttons">
+          <button type="button" data-action="click->simulate#toggle" data-type="protanopie" class="btn btn-outline" id="btn-protanopie" aria-pressed="false" aria-controls="simulation-content">
             <i class="fas fa-palette" aria-hidden="true"></i> Rouge mal perçu
           </button>
-          <button type="button" data-action="click->simulate#toggle" data-type="deuteranopie" class="btn btn-outline m-2" id="btn-deuteranopie" aria-pressed="false" aria-controls="simulation-content" style="border-radius: 5px;">
+          <button type="button" data-action="click->simulate#toggle" data-type="deuteranopie" class="btn btn-outline" id="btn-deuteranopie" aria-pressed="false" aria-controls="simulation-content">
             <i class="fas fa-palette" aria-hidden="true"></i> Vert mal perçu
           </button>
-          <button type="button" data-action="click->simulate#toggle" data-type="tritanopie" class="btn btn-outline m-2" id="btn-tritanopie" aria-pressed="false" aria-controls="simulation-content" style="border-radius: 5px;">
+          <button type="button" data-action="click->simulate#toggle" data-type="tritanopie" class="btn btn-outline" id="btn-tritanopie" aria-pressed="false" aria-controls="simulation-content">
             <i class="fas fa-palette" aria-hidden="true"></i> Bleu mal perçu
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="dmla" class="btn btn-outline m-2" id="btn-dmla" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler la DMLA" tabindex="0">
+          <button data-action="click->simulate#toggle" data-type="dmla" class="btn btn-outline" id="btn-dmla" aria-pressed="false" aria-controls="simulation-content">
             <i class="fas fa-low-vision" aria-hidden="true"></i> DMLA
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="cataracte" class="btn btn-outline m-2" id="btn-cataracte" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler la cataracte" tabindex="0">
+          <button data-action="click->simulate#toggle" data-type="cataracte" class="btn btn-outline" id="btn-cataracte" aria-pressed="false" aria-controls="simulation-content">
             <i class="fas fa-glasses" aria-hidden="true"></i> Cataracte
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="cecite" class="btn btn-outline m-2" id="btn-cecite" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler la cécité" tabindex="0">
+          <button data-action="click->simulate#toggle" data-type="cecite" class="btn btn-outline" id="btn-cecite" aria-pressed="false" aria-controls="simulation-content">
             <i class="fas fa-eye-slash" aria-hidden="true"></i> Cécité
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="surdite" class="btn btn-outline m-2" id="btn-surdite" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler la surdité" tabindex="0">
+          </div>
+        </div>
+        <div class="sim-group sim-entendre" role="group" aria-labelledby="group-entendre">
+          <h2 id="group-entendre" class="leaf leaf-orange">Entendre</h2>
+          <div class="sim-buttons">
+          <button data-action="click->simulate#toggle" data-type="surdite" class="btn btn-outline" id="btn-surdite" aria-pressed="false" aria-controls="simulation-content">
             <i class="fas fa-ear-deaf" aria-hidden="true"></i> Surdité
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="moteur" class="btn btn-outline m-2" id="btn-moteur" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler un handicap moteur" tabindex="0">
+          </div>
+        </div>
+        <div class="sim-group sim-agir" role="group" aria-labelledby="group-agir">
+          <h2 id="group-agir" class="leaf leaf-blue">Agir</h2>
+          <div class="sim-buttons">
+          <button data-action="click->simulate#toggle" data-type="moteur" class="btn btn-outline" id="btn-moteur" aria-pressed="false" aria-controls="simulation-content">
             <i class="fas fa-wheelchair" aria-hidden="true"></i> Handicap moteur
           </button>
-          <button style="border-radius: 5px;" data-action="click->simulate#toggle" data-type="cognitif" class="btn btn-outline m-2" id="btn-cognitif" aria-pressed="false" aria-controls="simulation-content" aria-label="Simuler un handicap cognitif" tabindex="0">
+          </div>
+        </div>
+        <div class="sim-group sim-comprendre" role="group" aria-labelledby="group-comprendre">
+          <h2 id="group-comprendre" class="leaf leaf-red">Comprendre</h2>
+          <div class="sim-buttons">
+          <button data-action="click->simulate#toggle" data-type="cognitif" class="btn btn-outline" id="btn-cognitif" aria-pressed="false" aria-controls="simulation-content">
             <i class="fas fa-brain" aria-hidden="true"></i> Handicap cognitif
           </button>
+          </div>
         </div>
       </nav>
     </div>
 
     <div class="row mt-4" id="simulation-content" role="region" aria-live="polite" tabindex="0">
-      <div class="col-lg-7 col-md-12 position-relative">
+      <div class="col-12 position-relative">
         <div data-simulate-target="overlayContainer" class="overlay-container">
           <iframe data-simulate-target="iframe" id="preview"
                   class="w-100 border rounded shadow"
@@ -85,7 +98,7 @@
         </p>
       </div>
 
-      <div class="col-lg-5 col-md-12 position-relative">
+      <div class="col-12 position-relative">
         <div class="p-3 border rounded bg-light h-100">
           <h2 data-simulate-target="title" class="h4">Sélectionnez une simulation</h2>
           <p data-simulate-target="description" class="mb-3">
@@ -213,109 +226,3 @@
     </div>
   </details>
 </div>
-
-<style>
-  .usage-guide {
-    margin: 3rem auto 2rem;
-    color: #333;
-  }
-
-  .guide-title {
-    font-size: 1.6rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #eee;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    transition: color 0.3s ease;
-    outline: none;
-  }
-
-  .guide-title:hover,
-  .guide-title:focus-visible {
-    color: #97375d;
-    font-weight: 500;
-    outline: 2px solid #97375d;
-    border-radius: 5px;
-    outline-offset: 5px;
-  }
-
-  .toggle-icon {
-    font-size: 1.2rem;
-    transition: transform 0.3s ease;
-  }
-
-  details[open] .toggle-icon {
-    transform: rotate(180deg);
-  }
-
-  details[open] .summary-text::after {
-    content: " (ouvert)";
-    font-weight: normal;
-    font-size: 0.9rem;
-    color: #555;
-    margin-left: 0.3rem;
-  }
-
-  .guide-content {
-    margin-top: 1rem;
-  }
-
-  .usage-section,
-  .simulation-detail {
-    background-color: #f8f9fa;
-    border-radius: 8px;
-    padding: 1.2rem;
-    height: 100%;
-    border-left: 4px solid #ffaa2e;
-  }
-
-  .usage-section h3,
-  .simulation-detail h4 {
-    font-size: 1.2rem;
-    text-align: center;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .usage-section ol,
-  .simulation-detail ul {
-    padding-left: 1.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .usage-section li,
-  .simulation-detail li {
-    margin-bottom: 0.5rem;
-  }
-
-  .tip {
-    font-style: italic;
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
-  }
-
-  .important-note {
-    padding: 1rem;
-    background-color: #f8f9fa;
-    border-radius: 8px;
-    text-align: center;
-    border: 1px solid #eee;
-  }
-
-  .usage-details h3 {
-    text-align: center;
-    margin-bottom: 1.2rem;
-    color: #444;
-    font-size: 1.4rem;
-  }
-
-  @media (max-width: 767px) {
-    .usage-section,
-    .simulation-detail {
-      margin-bottom: 1rem;
-    }
-  }
-</style>

@@ -1,102 +1,33 @@
 .home-container {
-  .row {
-    display: flex;
-    flex-wrap: nowrap;
-    margin: 0 auto;
-    align-items: center;
-    justify-content: space-between;
-  }
+  h1 { margin-top: 2rem; }
 
-  .col-md-5 {
-    z-index: 2;
-    padding-right: 40px;
-    flex: 1;
-  }
 
-  .illustration-column {
-    flex: 1;
-    min-height: 400px;
-    background: asset-url('illustration.png') no-repeat center right;
-    background-size: contain;
-    opacity: 1;
-  }
-
-  .lead {
-    font-size: 1.125rem;
-    color: #333;
-    margin-bottom: 1rem;
-  }
-
-  .input-group {
+  form { margin: 2.5rem 0 3rem; }
+  .url-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
+    gap: 0.75rem;
+    .form-control { flex: 1 1 16rem; width: auto; background: #fff; border: 1px solid $blue; }
   }
+  @media (max-width: 34rem) { .url-row .btn { flex: 1; } }
 
-  .form-label.text-muted {
-    font-size: 0.875rem;
-    color: #6c757d;
-    display: block;
-    margin-bottom: 4px;
-  }
+  .about-me { font-family: $headers-font; font-size: 1.2rem; margin-bottom: 3rem; }
 
-  .form-control {
-    border: 1.5px solid $blue;
-    border-radius: 5px !important;
-    padding: 9px;
-    flex: 1;
+  .entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid $line;
 
-    &:hover, &:focus {
-      outline: 2px solid $orange !important;
-      border-radius: 5px;
-      outline-offset: 2px;
+    li {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      gap: 0.25rem 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid $line;
     }
-  }
-
-  .custom-btn {
-    background-color: $blue;
-    color: white;
-    font-weight: bold;
-    padding: 10px 20px;
-    border-radius: 5px;
-    transition: background-color 0.3s ease-in-out, transform 0.2s;
-    border: none;
-
-    &:hover, &:focus {
-      background-color: $light-blue;
-      color: $blue;
-      transform: scale(1.05);
-      outline: 2px solid $orange;
-      outline-offset: 1px;
-    }
-  }
-
-  .text-x {
-    color: $pink !important;
-    font-size: 0.875em !important;
-  }
-}
-
-// Responsive
-@media (max-width: 1024px) {
-  .home-container {
-    padding: 30px 20px;
-
-    .row {
-      flex-direction: column;
-    }
-
-    .illustration-column {
-      width: 100%;
-      height: 200px;
-      background-size: cover;
-      background-position: center;
-      margin-bottom: 20px;
-    }
-
-    .col-md-5 {
-      padding-right: 0;
-    }
+    h2 { font-size: 1.3rem; margin: 0; }
+    p { margin: 0; }
+    @media (max-width: 34rem) { li { grid-template-columns: 1fr; } }
   }
 }

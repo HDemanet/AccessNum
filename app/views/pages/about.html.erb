@@ -1,7 +1,7 @@
 <% content_for :title, "À propos de l'accessibilité numérique | AccessNum" %>
 <% content_for :meta_description, "Découvrez pourquoi l'accessibilité numérique est essentielle et quelles sont les obligations légales en Europe et en Belgique selon les WCAG 2.2 et l'European Accessibility Act." %>
 
-<div class="container mt-4">
+<div class="prose about-page">
   <h1 class="mb-4" aria-label="À propos de l'accessibilité numérique">À propos de l'accessibilité numérique</h1>
 
   <p>L'accessibilité numérique est un enjeu majeur pour garantir que tous les utilisateurs, y compris ceux en situation de handicap, puissent accéder aux contenus et services en ligne. Cela inclut des personnes ayant des déficiences visuelles, auditives, motrices ou cognitives, et bien d'autres encore. Un site accessible permet ainsi de rendre le web plus inclusif pour tous.</p>
@@ -64,7 +64,7 @@
 
   <div class="mb-4">
     <h3 class="mb-3">Les neuf nouveaux critères des WCAG 2.2</h3>
-    <div class="table-responsive" style="border: 1px solid #ddd; border-radius: 5px;">
+    <div class="table-responsive">
       <table class="table compact-table">
         <thead>
           <tr>
@@ -122,7 +122,7 @@
         </tbody>
       </table>
     </div>
-    <p class="mt-2" style="text-align: end; font-size: small;"><em>Source : W3C, <a href="https://www.w3.org/TR/WCAG22/" target="_blank">WCAG 2.2 Recommendation</a>, 2023</em></p>
+    <p class="mt-2" class="text-end small"><em>Source : W3C, <a href="https://www.w3.org/TR/WCAG22/" target="_blank">WCAG 2.2 Recommendation</a>, 2023</em></p>
   </div>
 
   <p>Les WCAG 2.2 conservent les 4 grands principes fondamentaux : <strong>Perceptible</strong>, <strong>Utilisable</strong>, <strong>Compréhensible</strong> et <strong>Robuste</strong> (POUR), et les 3 niveaux de conformité (A, AA, AAA).</p>
@@ -270,224 +270,8 @@
 
   <div class="text-center my-5">
     <p class="mb-3">Le meilleur moyen de comprendre l'importance de l'accessibilité, c'est de la ressentir soi-même.</p>
-    <a href="/simulate" class="btn custom-btn" style="color: white !important; font-weight: normal;">
+    <a href="/simulate" class="btn custom-btn">
       <i class="fas fa-play-circle me-2" aria-hidden="true"></i>Lancer une simulation
     </a>
   </div>
 </div>
-
-<style>
-  body {
-    color: #333;
-    line-height: 1.6;
-  }
-
-  h1, h2, h3 {
-    color: #444;
-    margin-top: 1.5rem;
-    margin-bottom: 1rem;
-  }
-
-  h2 {
-    border-bottom: 1px solid #eee;
-    padding-bottom: 0.5rem;
-  }
-
-  a {
-    color: #97375d !important;
-    text-decoration: none !important;
-  }
-
-  a:hover, a:focus {
-    text-decoration: underline !important;
-  }
-
-  /* Boîtes d'information */
-  .info-box {
-    background-color: #f8f9fa;
-    border-left: 4px solid #FF8C00;
-    padding: 15px;
-    margin-bottom: 20px;
-    border-radius: 4px;
-  }
-
-  .info-box p {
-    margin-bottom: 0;
-  }
-
-  /* Boîte de mise en évidence pour la différence EAA/WAD */
-  .highlight-box {
-    background-color:rgb(250, 234, 210);
-    border: 1px solid #ffaa2e;
-    color: #003366;
-    padding: 15px;
-    margin-bottom: 20px;
-    border-radius: 4px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  }
-
-  .highlight-box h3 {
-    color: #003366;
-    font-weight: bold;
-    margin-top: 0;
-    margin-bottom: 10px;
-    font-size: 1.2rem;
-    border-bottom: 1px solid #ffaa2e;
-    padding-bottom: 8px;
-  }
-
-  .highlight-box p {
-    margin-bottom: 0;
-    font-weight: 500;
-  }
-
-  /* Boîtes de catégorie */
-  .category-box {
-    background-color: #f8f9fa;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 15px;
-    height: 100%;
-  }
-
-  .category-box h3 {
-    color: #333;
-    font-size: 0.93rem;
-    margin-top: 0;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    text-align: center;
-  }
-
-  .category-box ul {
-    padding-left: 20px;
-    margin-bottom: 0;
-  }
-
-  /* Ressources */
-  .resource-box {
-    background-color: #f8f9fa;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 15px;
-    height: 100%;
-  }
-
-  .resource-box h3 {
-    color: #333;
-    font-size: 1.2rem;
-    margin-top: 0;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 8px;
-    margin-bottom: 15px;
-  }
-
-  .resource-list {
-    list-style: none;
-    padding-left: 0;
-  }
-
-  .resource-list li {
-    margin-bottom: 10px;
-  }
-
-  .resource-list a {
-    display: inline-block;
-    padding: 5px 0;
-  }
-
-  .resource-list i {
-    margin-right: 5px;
-    color: #666;
-  }
-
-  /* Tableau */
-  .table {
-    font-size: 0.95rem;
-    margin-bottom: 0px !important;
-  }
-
-  .table th {
-    background-color: #f2f2f2;
-    color: #333;
-  }
-
-  /* Style pour le tableau compact des critères WCAG 2.2 */
-  .compact-table {
-    font-size: 0.9rem;
-    width: 100%;
-  }
-
-  .compact-table th {
-    background-color: #f2f2f2;
-    padding: 8px 10px;
-    font-weight: 600;
-  }
-
-  .compact-table td {
-    padding: 6px 10px;
-    vertical-align: middle;
-  }
-
-  .compact-table tr:nth-child(even) {
-    background-color: #f8f9fa;
-  }
-
-  .compact-table th:first-child,
-  .compact-table td:first-child {
-    width: 15%;
-    text-align: center;
-  }
-
-  .compact-table th:last-child,
-  .compact-table td:last-child {
-    width: 15%;
-    text-align: center;
-  }
-
-  /* Affichage des indicateurs de niveau avec différentes couleurs */
-  .level {
-    display: inline-block;
-    padding: 2px 6px;
-    margin: 1px;
-    border-radius: 3px;
-    font-weight: bold;
-    text-align: center;
-    min-width: 32px;
-  }
-
-  .level-a {
-    background-color: #d4edda;
-    color: #155724;
-  }
-
-  .level-aa {
-    background-color: #e6f0ff;
-    color: #0066cc;
-  }
-
-  .level-aaa {
-    background-color: #f8d7da;
-    color: #721c24;
-  }
-
-  /* Responsive */
-  @media (max-width: 767px) {
-    .category-box, .resource-box {
-      margin-bottom: 15px;
-    }
-  }
-
-  /* Pour les écrans très petits */
-  @media (max-width: 576px) {
-    .compact-table {
-      font-size: 0.85rem;
-    }
-
-    .compact-table th,
-    .compact-table td {
-      padding: 5px 6px;
-    }
-  }
-</style>

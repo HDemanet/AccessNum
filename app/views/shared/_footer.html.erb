@@ -1,45 +1,11 @@
-<footer class="bg-light pt-3 text-center" role="contentinfo">
-  <div class="container">
-    <div class="d-flex align-items-center justify-content-center">
-      <img src="<%= asset_path('logo.png') %>" alt="" class="logo me-2" style="height: 40px;" />
-      <strong>AccessNum, à vous de voir</strong>
-    </div>
-
-    <!-- Zone de navigation pour les liens sociaux -->
-    <nav aria-label="Liens sociaux">
-      <ul class="list-unstyled d-inline-flex gap-2" style="margin-bottom: 0;">
-        <li><a href="https://github.com/HDemanet" target="_blank" aria-label="GitHub d'Hélène Demanet (nouvel onglet)">
-            <i class="fab fa-github" aria-hidden="true"></i> GitHub
-          </a></li>
-        <li><a href="https://www.linkedin.com/in/hélène-demanet" target="_blank" aria-label="LinkedIn d'Hélène Demanet (nouvel onglet)">
-            <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
-          </a></li>
-      </ul>
-    </nav>
-
-    <!-- Zone de navigation pour les liens supplémentaires -->
-    <nav aria-label="Navigation footer">
-      <ul class="list-unstyled d-inline-flex gap-2">
-        <li><a href="/plan-du-site">Plan du site</a></li>
-        <li><a href="/mentions-legales">Mentions légales</a></li>
-        <li><a href="/accessibilite">Accessibilité</a></li>
-      </ul>
-    </nav>
-  </div>
+<footer class="site-footer column">
+  <nav aria-label="Pied de page">
+    <ul>
+      <li><a href="/accessibilite">Accessibilité</a></li>
+      <li><a href="/mentions-legales">Mentions légales</a></li>
+      <li><a href="/plan-du-site">Plan du site</a></li>
+      <li><a href="https://github.com/HDemanet" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+      <li><a href="https://www.linkedin.com/in/hélène-demanet" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+    </ul>
+  </nav>
 </footer>
-
-<style>
-  footer a, footer p {
-    font-size: 12px;
-  }
-  footer p {
-    line-height: 0;
-  }
-  footer a {
-    color: #031640 !important;
-    text-decoration: none !important;
-  }
-  footer a:hover, footer a:focus {
-    text-decoration: underline !important;
-  }
-</style>

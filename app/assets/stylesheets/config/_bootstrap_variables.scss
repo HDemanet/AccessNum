@@ -7,7 +7,9 @@
 // General style
 $font-family-sans-serif: $body-font;
 $headings-font-family:   $headers-font;
-// $body-bg:                $light-gray;
+$body-bg:                $cream;
+$body-secondary-color:   $gray;
+$code-color:             $gray;
 $font-size-base:         1rem;
 
 // Colors
@@ -20,9 +22,9 @@ $danger:     $pink;
 $warning:    $orange;
 
 // Buttons & inputs' radius
-$border-radius-sm:            .0625rem;
-$border-radius:               .125rem;
-$border-radius-lg:            .25rem;
+$border-radius-sm:            .25rem;
+$border-radius:               .5rem;
+$border-radius-lg:            .5rem;
 $border-radius-xl:            .5rem;
 $border-radius-xxl:           1rem;
 
