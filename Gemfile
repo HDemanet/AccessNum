@@ -3,7 +3,13 @@ source "https://rubygems.org"
 ruby "3.3.7"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 7.1.5", ">= 7.1.5.1"
+# Seulement les parties de Rails utilisées par le site (pas Active Storage, Action Mailer, etc.)
+gem "railties", "~> 7.1.6"
+gem "activemodel", "~> 7.1.6"
+gem "activerecord", "~> 7.1.6"
+gem "activejob", "~> 7.1.6"
+gem "actionpack", "~> 7.1.6"
+gem "actionview", "~> 7.1.6"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
