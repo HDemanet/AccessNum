@@ -204,7 +204,7 @@ GEM
       date
       stringio
     public_suffix (6.0.1)
-    puma (6.6.0)
+    puma (7.2.5)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.1.12)
@@ -331,7 +331,7 @@ DEPENDENCIES
   open-uri
   ostruct
   pg (~> 1.1)
-  puma (>= 5.0)
+  puma (~> 7.2, >= 7.2.2)
   rack-attack
   rails (~> 7.1.5, >= 7.1.5.1)
   sassc-rails
